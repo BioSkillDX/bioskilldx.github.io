@@ -11,13 +11,6 @@ var NEWS_DATA = {
         "ja": "BMB2026でシンポジウム発表と交流会の開催を行います",
         "en": "Symposium Talk and BioSkill-Legacy Meetup at BMB2026"
       },
-      "link": {
-        "url": "https://docs.google.com/forms/d/e/1FAIpQLSfd5xERV76cM3_rN_rfCQF9PX9YoS8PKtxcg_Lv_oI6IcxxSQ/viewform",
-        "text": {
-          "ja": "事前投稿フォームを開く",
-          "en": "Open the submission form (in Japanese)"
-        }
-      },
       "content": {
         "ja": [
           "BMB2026（パシフィコ横浜）で、12月4日（金）9:40から10:00まで、笹川 洋平（東京科学大学）ほかが<a href=\"https://pub.confit.atlas.jp/ja/event/bmb2026/presentation/4AS1-16-03\" target=\"_blank\" rel=\"noopener noreferrer\">「生命科学実験の暗黙知を集めて残す——経験知の言語化と、実験対象物の変化・身体知の記録」</a>を発表します（4AS1-16-03）。シンポジウム「生成AI時代のラボラトリーオートメーション」の一演題で、会場は第16会場（会議センター 5F 502）です。",
