@@ -48,7 +48,6 @@
 | `refs/brand-constants.md` | カラー定数定義（パープル `#A68EC2` 基調、Dark/Light モード） |
 | `assets/`, `img/` | ロゴ・写真・アイコン |
 | `legacy/` | BioSkill-Legacy プロジェクトの現役ページ（公開・インデックス対象）。`index.html` / `css/legacy.css` / `js/legacy.js` / `img/` で完結し、親サイトの CSS・JS は読まない |
-| `legacy/20260515_redesign_handoff/` | 2026-05 版デザインの引き継ぎ資料（参照用、編集しない） |
 | `googled16d39596a4d0eec.html` | Google Search Console 認証ファイル（削除厳禁） |
 
 ## ブランド規約
