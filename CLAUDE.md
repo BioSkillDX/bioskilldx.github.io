@@ -71,7 +71,7 @@
 - **画像最適化**: `img/`, `assets/` への新規画像は Web 用に圧縮（数百 KB 以内目標）
 - **HTML / JS の変更影響範囲**: ページ間共通レイアウト変更は `main.js` 一箇所で完結するか確認、各ページに散在させない
 - **Google Search Console / Analytics**: 認証ファイル `googled16d39596a4d0eec.html` を削除しない
-- **`legacy/` 配下**: BioSkill-Legacy の現役ページ。親サイトとは別の配色（Field-Lab Schematic: 黒・紙色・ゴールド）と書体で、`refs/brand-constants.md` のパープル規定の対象外。レスポンシブは `.bsl` の container query（1100 / 860 / 720px）。投稿導線は `#post`、参加の段階は `#steps` に集約している。更新したら `tools/generate-detail-pages.mjs` の `/legacy/` lastmod を直して sitemap を再生成する
+- **`legacy/` 配下**: BioSkill-Legacy の現役ページ。親サイトとは別の配色（Field-Lab Schematic: 黒・紙色・ゴールド）と書体で、`refs/brand-constants.md` のパープル規定の対象外。レスポンシブは `.bsl` の container query（1100 / 860 / 720px）。投稿導線は `#post`、参加の段階は `#steps` に集約している。更新したら `node tools/generate-detail-pages.mjs` で sitemap を再生成する（lastmod は git の最終コミット日から自動算出。未コミットの変更があるページは実行日になる。shallow clone では停止する）
 
 ## 開発フロー
 
