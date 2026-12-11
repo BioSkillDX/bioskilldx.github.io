@@ -1,5 +1,6 @@
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import vm from 'node:vm';
+import { execFileSync } from 'node:child_process';
 
 const SITE_URL = 'https://bioskilldx.github.io';
 const INFO_LABELS = {
@@ -206,14 +207,32 @@ function detailPage(item, type) {
 `;
 }
 
+function git(args) {
+  return execFileSync('git', args, { encoding: 'utf8' }).trim();
+}
+
+function today() {
+  const now = new Date();
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+}
+
+// lastmod = last commit date of the files that make up the page.
+// Files with uncommitted changes (including pages just regenerated) count as today.
+function lastModified(paths) {
+  if (git(['status', '--porcelain', '--', ...paths])) return today();
+  return git(['log', '-1', '--format=%cs', '--', ...paths]) || today();
+}
+
 function sitemap(news, events) {
+  // Page-specific sources only; shared chrome (css/style.css, js/main.js, js/translations.js) is ignored.
   const staticEntries = [
-    ['/', '2026-04-20', 'weekly', '1.0'],
-    ['/legacy/', '2026-12-04', 'weekly', '0.9'],
-    ['/news.html', '2026-04-20', 'weekly', '0.8'],
-    ['/events.html', '2026-03-21', 'weekly', '0.5'],
-    ['/brand-assets.html', '2026-03-21', 'monthly', '0.4']
-  ];
+    ['/', ['index.html', 'data/news-data.js', 'data/events-data.js'], 'weekly', '1.0'],
+    ['/legacy/', ['legacy/index.html', 'legacy/css/legacy.css', 'legacy/js/legacy.js'], 'weekly', '0.9'],
+    ['/news.html', ['news.html', 'data/news-data.js'], 'weekly', '0.8'],
+    ['/events.html', ['events.html', 'data/events-data.js'], 'weekly', '0.5'],
+    ['/brand-assets.html', ['brand-assets.html'], 'monthly', '0.4']
+  ].map(([path, sources, changefreq, priority]) => [path, lastModified(sources), changefreq, priority]);
   const staticXml = staticEntries.map(([path, lastmod, changefreq, priority]) => `  <url>
     <loc>${SITE_URL}${path}</loc>
     <lastmod>${lastmod}</lastmod>
@@ -223,7 +242,7 @@ function sitemap(news, events) {
   const detailXml = [...news.map((item) => [item, 'news']), ...events.map((item) => [item, 'events'])]
     .map(([item, type]) => `  <url>
     <loc>${SITE_URL}/${type}/${item.id}.html</loc>
-    <lastmod>${item.date.replaceAll('.', '-')}</lastmod>
+    <lastmod>${lastModified([`${type}/${item.id}.html`])}</lastmod>
     <priority>0.6</priority>
   </url>`).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -233,6 +252,10 @@ ${staticXml}
 ${detailXml}
 </urlset>
 `;
+}
+
+if (git(['rev-parse', '--is-shallow-repository']) === 'true') {
+  throw new Error('Shallow clone: run `git fetch --unshallow` so sitemap lastmod reflects real commit dates.');
 }
 
 const news = (await loadData('data/news-data.js', 'NEWS_DATA')).news;
