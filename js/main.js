@@ -523,6 +523,7 @@
     initParallax();
     initActiveNav();
     initLangSwitcher();
+    initKvMovie();
 
     // Load top page news and events
     loadTopNews();
@@ -530,6 +531,22 @@
 
     // Loading animation (after a short delay)
     setTimeout(initLoadingAnimation, 100);
+  }
+
+  // Respect reduced-motion: keep the KV video on its poster frame
+  function initKvMovie() {
+    const video = document.querySelector('video.kv__illustration');
+    if (!video || !window.matchMedia) return;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const apply = () => {
+      if (mq.matches) {
+        video.pause();
+      } else {
+        video.play().catch(() => {});
+      }
+    };
+    apply();
+    if (mq.addEventListener) mq.addEventListener('change', apply);
   }
 
   // Run on DOM ready
