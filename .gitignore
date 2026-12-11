@@ -1,3 +1,5 @@
 .DS_Store
 # Internal drafts must not be published via GitHub Pages
 legacy/要件定義書.md
+# Design handoff materials are kept out of the published site
+legacy/20260515_redesign_handoff/
