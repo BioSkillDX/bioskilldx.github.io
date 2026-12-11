@@ -1,1 +1,3 @@
 .DS_Store
+# Internal drafts must not be published via GitHub Pages
+legacy/要件定義書.md
