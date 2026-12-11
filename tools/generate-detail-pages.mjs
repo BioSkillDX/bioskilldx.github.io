@@ -157,6 +157,8 @@ function detailPage(item, type) {
   const url = `${SITE_URL}/${type}/${item.id}.html`;
   const description = stripHtml(item.content.ja[0]);
   const title = item.title.ja;
+  // Events are hidden placeholders for now: keep them out of search indexes.
+  const robots = type === 'events' ? '\n  <meta name="robots" content="noindex">' : '';
   const breadcrumb = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -170,7 +172,7 @@ function detailPage(item, type) {
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">${robots}
   <meta name="description" content="${escapeHtml(description)}">
   <meta property="og:site_name" content="BioSkillDX">
   <meta property="og:locale" content="ja_JP">
@@ -224,13 +226,13 @@ function lastModified(paths) {
   return git(['log', '-1', '--format=%cs', '--', ...paths]) || today();
 }
 
-function sitemap(news, events) {
+// Events are hidden placeholders (noindex) and are left out of the sitemap.
+function sitemap(news) {
   // Page-specific sources only; shared chrome (css/style.css, js/main.js, js/translations.js) is ignored.
   const staticEntries = [
     ['/', ['index.html', 'data/news-data.js', 'data/events-data.js'], 'weekly', '1.0'],
     ['/legacy/', ['legacy/index.html', 'legacy/css/legacy.css', 'legacy/js/legacy.js'], 'weekly', '0.9'],
     ['/news.html', ['news.html', 'data/news-data.js'], 'weekly', '0.8'],
-    ['/events.html', ['events.html', 'data/events-data.js'], 'weekly', '0.5'],
     ['/brand-assets.html', ['brand-assets.html'], 'monthly', '0.4']
   ].map(([path, sources, changefreq, priority]) => [path, lastModified(sources), changefreq, priority]);
   const staticXml = staticEntries.map(([path, lastmod, changefreq, priority]) => `  <url>
@@ -239,10 +241,10 @@ function sitemap(news, events) {
     <changefreq>${changefreq}</changefreq>
     <priority>${priority}</priority>
   </url>`).join('\n');
-  const detailXml = [...news.map((item) => [item, 'news']), ...events.map((item) => [item, 'events'])]
-    .map(([item, type]) => `  <url>
-    <loc>${SITE_URL}/${type}/${item.id}.html</loc>
-    <lastmod>${lastModified([`${type}/${item.id}.html`])}</lastmod>
+  const detailXml = news
+    .map((item) => `  <url>
+    <loc>${SITE_URL}/news/${item.id}.html</loc>
+    <lastmod>${lastModified([`news/${item.id}.html`])}</lastmod>
     <priority>0.6</priority>
   </url>`).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -265,5 +267,5 @@ for (const [type, items] of [['news', news], ['events', events]]) {
   await mkdir(type, { recursive: true });
   await Promise.all(items.map((item) => writeFile(`${type}/${item.id}.html`, detailPage(item, type))));
 }
-await writeFile('sitemap.xml', sitemap(news, events));
+await writeFile('sitemap.xml', sitemap(news));
 console.log(`Generated ${news.length} news pages, ${events.length} event pages, and sitemap.xml.`);
