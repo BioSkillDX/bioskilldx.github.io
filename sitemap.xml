@@ -20,12 +20,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://bioskilldx.github.io/events.html</loc>
-    <lastmod>2026-06-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://bioskilldx.github.io/brand-assets.html</loc>
     <lastmod>2026-06-18</lastmod>
     <changefreq>monthly</changefreq>
@@ -83,31 +77,6 @@
   </url>
   <url>
     <loc>https://bioskilldx.github.io/news/3.html</loc>
-    <lastmod>2026-08-10</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bioskilldx.github.io/events/1.html</loc>
-    <lastmod>2026-08-10</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bioskilldx.github.io/events/2.html</loc>
-    <lastmod>2026-08-10</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bioskilldx.github.io/events/3.html</loc>
-    <lastmod>2026-08-10</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bioskilldx.github.io/events/4.html</loc>
-    <lastmod>2026-08-10</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://bioskilldx.github.io/events/5.html</loc>
     <lastmod>2026-08-10</lastmod>
     <priority>0.6</priority>
   </url>
