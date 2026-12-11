@@ -22,7 +22,7 @@
 
 - **Vanilla HTML/CSS/JS**（フレームワーク不使用、親規約準拠）
 - CSS: `css/style.css` 1 ファイル集約
-- JS: `js/` 配下（`main.js`, `events.js`, `news.js`, `auth.js`, `translations.js`）
+- JS: `js/` 配下（`main.js`, `events.js`, `news.js`, `translations.js`）
 - データ: `data/events-data.js`, `data/news-data.js`（JS オブジェクトとして埋め込み、API なし）
 - SEO: `robots.txt`, `sitemap.xml` 整備済み
 - GitHub Pages: `.nojekyll` 配置済み（親規約準拠）
@@ -40,7 +40,6 @@
 | `js/translations.js` | 多言語化テキスト（日 / 英） |
 | `js/main.js` | ページ共通の初期化・ナビ |
 | `js/events.js`, `js/news.js` | リスト描画・詳細遷移 |
-| `js/auth.js` | 認証関連（限定コンテンツ用） |
 | `css/style.css` | 全スタイル定義 |
 | `refs/brand-constants.md` | カラー定数定義（パープル `#A68EC2` 基調、Dark/Light モード） |
 | `assets/`, `img/` | ロゴ・写真・アイコン |
