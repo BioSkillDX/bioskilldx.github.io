@@ -230,6 +230,7 @@ a:hover{color:inherit}
 .mbar{display:none;position:sticky;bottom:0;z-index:40;background:var(--ink);color:var(--paper);border-top:1px solid #4a4033;padding:10px 16px calc(10px + env(safe-area-inset-bottom));align-items:center;gap:14px}
 .mbar{transition:transform .3s,visibility .3s}
 .at-post .mbar{transform:translateY(110%);visibility:hidden}
+.mbar a span{white-space:nowrap}
 .mbar a{flex:1;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding-inline:18px 16px;background:var(--goldm);color:var(--ink);font-size:15px;font-weight:900}
 
 @container (max-width:1100px){
@@ -296,5 +297,8 @@ a:hover{color:inherit}
 .hcta{display:none}
 .mbar{display:flex}
 .role{padding-right:0}
+}
+@container (max-width:350px){
+.mbar-min{display:none}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bsl *{animation:none!important;transition:none!important}}
