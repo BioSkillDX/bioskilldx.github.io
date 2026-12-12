@@ -835,6 +835,7 @@ input, textarea {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 40px;
   position: relative;
   z-index: 1;
 }
@@ -847,8 +848,14 @@ input, textarea {
 }
 
 .contact__text {
+  max-width: 40em;
   font-size: 15px;
+  line-height: 1.8;
   color: rgba(255, 255, 255, 0.9);
+}
+
+.contact__right {
+  flex-shrink: 0;
 }
 
 .contact__btn {

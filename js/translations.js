@@ -104,7 +104,7 @@ const translations = {
     news4_text3: '記事の詳細は日経電子版よりご確認いただけます。',
 
     // ===== Contact Section =====
-    contact_text: 'ご質問やお問い合わせはこちらからお願いいたします。',
+    contact_text: 'プロジェクトへの参加・協力（共同研究、事例やデータの提供など）、活動内容へのご質問、取材のご依頼は、こちらのフォームからお寄せください。',
     contact_btn: 'お問い合わせ',
 
     // ===== Footer =====
@@ -238,7 +238,7 @@ const translations = {
     news4_text3: 'Please check the Nikkei online edition for article details.',
 
     // ===== Contact Section =====
-    contact_text: 'Please feel free to contact us with any questions or inquiries.',
+    contact_text: 'To join or collaborate with the project (joint research, sharing cases or data), ask about our activities, or make a press inquiry, please use this form.',
     contact_btn: 'Contact Us',
 
     // ===== Footer =====
