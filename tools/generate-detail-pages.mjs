@@ -232,6 +232,7 @@ function sitemap(news) {
   const staticEntries = [
     ['/', ['index.html', 'data/news-data.js', 'data/events-data.js'], 'weekly', '1.0'],
     ['/legacy/', ['legacy/index.html', 'legacy/css/legacy.css', 'legacy/js/legacy.js'], 'weekly', '0.9'],
+    ['/legacy/reports/bmb2026/', ['legacy/reports/bmb2026/index.html'], 'monthly', '0.6'],
     ['/news.html', ['news.html', 'data/news-data.js'], 'weekly', '0.8'],
     ['/brand-assets.html', ['brand-assets.html'], 'monthly', '0.4']
   ].map(([path, sources, changefreq, priority]) => [path, lastModified(sources), changefreq, priority]);

@@ -1,6 +1,37 @@
 var NEWS_DATA = {
   "news": [
     {
+      "id": "12",
+      "date": "2026.12.14",
+      "category": {
+        "ja": "お知らせ",
+        "en": "Announcement"
+      },
+      "title": {
+        "ja": "BMB2026 BioSkill-Legacy 交流会の活動記録を掲載しました",
+        "en": "Report from the BioSkill-Legacy Meetup at BMB2026"
+      },
+      "link": {
+        "url": "https://bioskilldx.github.io/legacy/reports/bmb2026/",
+        "text": {
+          "ja": "活動記録を読む",
+          "en": "Read the report (Japanese)"
+        }
+      },
+      "content": {
+        "ja": [
+          "12月3日（木）、BMB2026（パシフィコ横浜）の交流イベントとして<a href=\"https://pub.confit.atlas.jp/ja/event/bmb2026/presentation/3NE-R5\" target=\"_blank\" rel=\"noopener noreferrer\">「BioSkill-Legacy 交流会：実験の『書かれない判断』を持ち寄り、未来へ残す仲間を探す夜」</a>を開きました。遅い時間にもかかわらず、のべ約 20 名の方にお集まりいただきました。ご参加くださった皆さま、ご周知くださった皆さま、事前に投稿を寄せてくださった皆さま、ありがとうございました。",
+          "会場では、録音、録画、発言の記録をしない約束で話をしました。そのため活動記録では、どなたが何を話したかは書かず、会場であがった話題の大まかなまとめと、事前の投稿をもとに選んだ話題、会場で投げかけた問いを紹介しています。",
+          "活動記録は BioSkill-Legacy のページに掲載しています。今後も学会やイベントで発信を続け、生命科学の研究と、それを支える仕事に携わる皆さまに知っていただき、応援やご協力をいただけるよう進めていきます。"
+        ],
+        "en": [
+          "On Thursday, December 3, we hosted <a href=\"https://pub.confit.atlas.jp/en/event/bmb2026/presentation/3NE-R5\" target=\"_blank\" rel=\"noopener noreferrer\">\"BioSkill-Legacy Meetup: Sharing the Lab Know-How Protocols Leave Out\"</a> as a networking event at BMB2026, held at Pacifico Yokohama. About 20 people joined us over the course of the evening, despite the late hour. Thank you to everyone who came, everyone who helped spread the word, and everyone who sent in a story beforehand.",
+          "We promised participants that we would make no audio or video recordings and keep no record of what anyone said, so the report does not say who said what. It summarizes the themes that came up in the discussion and lists the topics and questions we prepared from the stories submitted before the event.",
+          "The report is on the BioSkill-Legacy page and is available in Japanese. We will keep sharing our work at conferences and other events, and we hope people across life science research, in academia and industry alike, will get to know the project and lend their support."
+        ]
+      }
+    },
+    {
       "id": "11",
       "date": "2026.11.17",
       "category": {
